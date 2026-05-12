@@ -1,0 +1,179 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-teal: var(--teal);
+  --color-teal-foreground: var(--teal-foreground);
+  --color-coral: var(--coral);
+  --color-sun: var(--sun);
+  --color-mint: var(--mint);
+  --color-navy: var(--navy);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  --background: oklch(0.99 0.005 230);
+  --foreground: oklch(0.18 0.04 240);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.04 240);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.04 240);
+
+  /* Brand: warm medical blue */
+  --brand: oklch(0.58 0.16 240);
+  --brand-foreground: oklch(0.99 0 0);
+  --brand-soft: oklch(0.95 0.03 235);
+
+  --primary: oklch(0.22 0.06 245);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.96 0.015 230);
+  --secondary-foreground: oklch(0.22 0.06 245);
+
+  --muted: oklch(0.96 0.01 230);
+  --muted-foreground: oklch(0.48 0.03 240);
+
+  --accent: oklch(0.72 0.15 195);
+  --accent-foreground: oklch(0.15 0.04 240);
+
+  --teal: oklch(0.68 0.14 195);
+  --teal-foreground: oklch(0.99 0 0);
+
+  --coral: oklch(0.7 0.18 25);
+  --sun: oklch(0.82 0.16 75);
+  --mint: oklch(0.78 0.14 155);
+  --navy: oklch(0.22 0.06 245);
+
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.92 0.015 235);
+  --input: oklch(0.92 0.015 235);
+  --ring: oklch(0.58 0.16 240);
+}
+
+.dark {
+  --background: oklch(0.16 0.04 245);
+  --foreground: oklch(0.98 0.005 230);
+  --card: oklch(0.22 0.05 245);
+  --card-foreground: oklch(0.98 0.005 230);
+  --popover: oklch(0.22 0.05 245);
+  --popover-foreground: oklch(0.98 0.005 230);
+  --brand: oklch(0.68 0.14 235);
+  --brand-foreground: oklch(0.15 0.04 245);
+  --brand-soft: oklch(0.25 0.06 245);
+  --primary: oklch(0.92 0.02 230);
+  --primary-foreground: oklch(0.18 0.04 245);
+  --secondary: oklch(0.26 0.05 245);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.26 0.05 245);
+  --muted-foreground: oklch(0.72 0.02 235);
+  --accent: oklch(0.62 0.14 195);
+  --accent-foreground: oklch(0.99 0 0);
+  --border: oklch(0.3 0.04 245);
+  --input: oklch(0.3 0.04 245);
+  --ring: oklch(0.62 0.14 235);
+}
+
+@layer base {
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/plusjakartasans/v8/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KU7NSg.woff2) format("woff2");
+  }
+  @font-face {
+    font-family: "Fraunces";
+    font-style: normal;
+    font-weight: 300 900;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/fraunces/v31/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk.woff2) format("woff2");
+  }
+
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-feature-settings: "ss01", "ss02";
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image:
+      radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--color-brand) 18%, transparent) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+  .bg-hero-gradient {
+    background:
+      radial-gradient(60% 80% at 80% 10%, color-mix(in oklab, var(--color-accent) 25%, transparent), transparent 60%),
+      radial-gradient(50% 60% at 10% 90%, color-mix(in oklab, var(--color-brand) 18%, transparent), transparent 60%),
+      linear-gradient(180deg, var(--color-brand-soft), var(--color-background));
+  }
+  .text-gradient-brand {
+    background: linear-gradient(120deg, var(--color-brand), var(--color-teal));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-soft { box-shadow: 0 10px 40px -12px color-mix(in oklab, var(--color-brand) 22%, transparent); }
+  .shadow-card { box-shadow: 0 1px 0 0 color-mix(in oklab, var(--color-brand) 8%, transparent), 0 8px 30px -16px color-mix(in oklab, var(--color-navy) 25%, transparent); }
+  .ring-brand { box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-brand) 18%, transparent); }
+  @keyframes float-pop {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-6px) scale(1.04); }
+  }
+  .animate-float-pop { animation: float-pop 2.6s ease-in-out infinite; }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklab, #25D366 70%, transparent); }
+    70% { box-shadow: 0 0 0 16px color-mix(in oklab, #25D366 0%, transparent); }
+    100% { box-shadow: 0 0 0 0 color-mix(in oklab, #25D366 0%, transparent); }
+  }
+  .animate-pulse-ring { animation: pulse-ring 2s infinite; }
+}
